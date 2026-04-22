@@ -1,0 +1,376 @@
+/* --- LÜKS FONTLAR (Cinzel Başlıklar İçin, Poppins Metinler İçin) --- */
+@import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap");
+
+/* --- FERAH VE AYDINLIK TEMA --- */
+:root {
+  --bg-gradient: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+  --glass-bg: rgba(255, 255, 255, 0.85);
+  --glass-border: rgba(255, 255, 255, 0.8);
+  --text-main: #2c3e50;
+  --text-heading: #1a252f;
+  --accent: #d35400;
+  --accent-hover: #e67e22;
+  --shadow-color: rgba(0, 0, 0, 0.08);
+  --input-bg: #ffffff;
+  --star-on: #f39c12;
+  --star-off: #d1d5db;
+}
+
+/* --- YENİ: PREMIUM ANTRASİT KOYU TEMA (Kindle / Koyu Gri) --- */
+[data-theme="dark"] {
+  --bg-gradient: linear-gradient(
+    135deg,
+    #1e1e1e 0%,
+    #2d3436 100%
+  ); /* Nötr, çok şık antrasit gri */
+  --glass-bg: rgba(45, 52, 54, 0.85); /* Göz yormayan, logoyu yutmayan zemin */
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --text-main: #b2bec3; /* Yumuşak ve kolay okunan açık gri metinler */
+  --text-heading: #dfe6e9; /* Göz almayan kırık beyaz başlıklar */
+  --accent: #fdcb6e; /* Hardal/Altın sarısı (Kitap konseptine çok yakışır) */
+  --accent-hover: #ffeaa7; /* Üzerine gelince parlayan açık sarı */
+  --shadow-color: rgba(0, 0, 0, 0.4);
+  --input-bg: rgba(
+    30,
+    39,
+    46,
+    0.95
+  ); /* Form kutuları için bir tık daha koyu zemin */
+  --star-on: #fdcb6e;
+  --star-off: #636e72;
+}
+/* --- GENEL TASARIM --- */
+body {
+  font-family: "Poppins", sans-serif;
+  background: var(--bg-gradient);
+  background-attachment: fixed;
+  color: var(--text-main);
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  transition: background 0.5s ease;
+}
+
+h1,
+h2,
+h3,
+.logo {
+  font-family: "Cinzel", serif;
+  color: var(--text-heading);
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* --- BUZLU CAM EFEKTİ (MENÜ) --- */
+.glass-nav {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--glass-border);
+  padding: 15px 40px;
+  box-shadow: 0 4px 20px var(--shadow-color);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 40px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo {
+  font-size: 28px;
+  font-weight: 700;
+  text-decoration: none;
+  color: var(--text-heading) !important;
+  letter-spacing: 1px;
+}
+
+.auth-links a {
+  text-decoration: none;
+  color: var(--text-main);
+  font-weight: 500;
+  margin-left: 20px;
+  transition: color 0.3s;
+}
+
+.auth-links a:hover {
+  color: var(--accent);
+}
+
+.login-btn {
+  background: var(--accent);
+  color: white !important;
+  padding: 8px 18px;
+  border-radius: 20px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* --- KARTLAR & FORMLAR --- */
+.container {
+  max-width: 850px;
+  margin: 0 auto;
+  padding: 0 20px 40px 20px;
+}
+
+form,
+.review-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  padding: 35px;
+  border-radius: 20px;
+  box-shadow: 0 8px 32px 0 var(--shadow-color);
+  margin-bottom: 25px;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.review-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 40px 0 var(--shadow-color);
+  border-left: 5px solid var(--accent);
+}
+
+/* --- GİRDİ ALANLARI --- */
+input,
+textarea,
+select {
+  width: 100%;
+  padding: 14px;
+  margin-bottom: 18px;
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  font-size: 15px;
+  font-family: inherit;
+  background-color: var(--input-bg);
+  color: var(--text-main);
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+}
+
+/* --- BUTONLAR --- */
+button {
+  background: var(--accent);
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  letter-spacing: 0.5px;
+}
+
+button:hover {
+  background: var(--accent-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+}
+
+.btn-danger {
+  background: #ef4444;
+}
+.btn-danger:hover {
+  background: #dc2626;
+}
+.btn-warning {
+  background: #f59e0b;
+  color: #000;
+}
+.btn-warning:hover {
+  background: #d97706;
+}
+.btn-secondary {
+  background: #64748b;
+}
+.btn-secondary:hover {
+  background: #475569;
+}
+.btn-profile {
+  background: #334155;
+  padding: 8px 18px;
+}
+.btn-profile:hover {
+  background: #1e293b;
+}
+
+.theme-selector {
+  width: auto;
+  padding: 8px 15px;
+  border-radius: 20px;
+  margin-bottom: 0;
+  margin-right: 20px;
+  background: var(--input-bg);
+  border: 1px solid var(--glass-border);
+  cursor: pointer;
+}
+
+/* --- YILDIZLAR (DÜZELTİLDİ) --- */
+.star-rating {
+  margin-bottom: 20px;
+  display: flex;
+  gap: 8px;
+}
+
+.star-btn {
+  background-color: transparent !important;
+  box-shadow: none !important;
+  font-size: 35px;
+  padding: 0;
+  transition: transform 0.2s, color 0.2s;
+}
+
+.star-btn:hover {
+  transform: scale(1.2);
+}
+.star-btn.on {
+  color: var(--star-on);
+  text-shadow: 0 0 10px rgba(245, 158, 11, 0.4);
+}
+.star-btn.off {
+  color: var(--star-off);
+}
+
+.badge {
+  background: var(--accent);
+  color: white;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+hr {
+  border: 0;
+  height: 1px;
+  background: var(--glass-border);
+  margin: 50px 0;
+}
+
+/* --- ARAMA SONUÇLARI AÇILIR LİSTESİ (DÜZELTİLDİ) --- */
+.autocomplete-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.autocomplete-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: var(--input-bg); /* Tamamen okunabilir zemin */
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  box-shadow: 0 15px 35px var(--shadow-color);
+  z-index: 1000;
+  max-height: 280px;
+  overflow-y: auto;
+  margin-top: 5px;
+  margin-bottom: 20px;
+}
+
+.autocomplete-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 12px 15px;
+  cursor: pointer;
+  border-bottom: 1px solid var(--glass-border);
+  transition: background 0.2s;
+}
+
+.autocomplete-item:hover {
+  background: rgba(100, 116, 139, 0.1);
+}
+
+.autocomplete-thumb,
+.review-poster {
+  width: 50px;
+  height: 75px;
+  object-fit: cover;
+  border-radius: 6px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.review-poster {
+  width: 120px;
+  height: 180px;
+  border-radius: 10px;
+}
+
+.review-content {
+  display: flex;
+  gap: 25px;
+  align-items: flex-start;
+}
+
+.review-details {
+  flex: 1;
+}
+
+.selected-poster-preview {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  background: var(--input-bg);
+  padding: 15px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 4px 15px var(--shadow-color);
+}
+
+/* GİRİŞ ANİMASYONU */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+form,
+.review-card {
+  animation: fadeInUp 0.5s ease-out forwards;
+}
+
+/* --- ÖZEL LOGO AYARLARI --- */
+.logo {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.site-logo-img {
+  height: 60px; /* Boyutu 45px'ten 60px'e çıkardık, daha görkemli oldu */
+  width: auto;
+  object-fit: contain;
+  transition: transform 0.3s ease, filter 0.3s ease;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+}
+
+.site-logo-img:hover {
+  transform: scale(1.05);
+}
+
+/* --- KOYU TEMADA LOGOYU KURTARAN SİHİR --- */
+[data-theme="dark"] .site-logo-img {
+  /* Karanlık mod açıldığında logonun arkasına yumuşak, beyaz bir ışık (glow) hüzmesi ekler */
+  filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.5))
+    drop-shadow(0 0 25px rgba(255, 255, 255, 0.2));
+}
