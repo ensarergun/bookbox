@@ -7,7 +7,7 @@ router.put("/:id", async (req, res) => {
     const updatedUser = await User.findByIdAndUpdate(
       req.params.id,
       { $set: req.body },
-      { new: true } // BU ÇOK ÖNEMLİ: Güncellenmiş veriyi geri döndürür
+      { new: true }
     );
     res.status(200).json(updatedUser);
   } catch (err) {

@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Routes, Route, Link, useNavigate, Navigate } from "react-router-dom"; // Navigate EKLENDİ
+import { Routes, Route, Link, useNavigate, Navigate } from "react-router-dom";
 import Register from "./Register";
 import Login from "./Login";
 import Home from "./Home";
@@ -24,14 +24,11 @@ function App() {
     localStorage.setItem("theme", theme);
   }, [theme]);
 
-  // ÇIKIŞ YAPINCA GİRİŞ EKRANINA YÖNLENDİRİYORUZ
   const handleLogout = () => {
     localStorage.removeItem("user");
     window.location.href = "/login";
   };
 
-  // --- KORUMALI ROTA (GÜVENLİK GÖREVLİSİ) ---
-  // Eğer kullanıcı giriş yapmamışsa onu zorla /login sayfasına atar.
   const ProtectedRoute = ({ children }) => {
     if (!user) {
       return <Navigate to="/login" replace />;

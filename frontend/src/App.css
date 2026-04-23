@@ -18,28 +18,19 @@
 
 /* --- YENİ: PREMIUM ANTRASİT KOYU TEMA (Kindle / Koyu Gri) --- */
 [data-theme="dark"] {
-  --bg-gradient: linear-gradient(
-    135deg,
-    #1e1e1e 0%,
-    #2d3436 100%
-  ); /* Nötr, çok şık antrasit gri */
-  --glass-bg: rgba(45, 52, 54, 0.85); /* Göz yormayan, logoyu yutmayan zemin */
+  --bg-gradient: linear-gradient(135deg, #1e1e1e 0%, #2d3436 100%);
+  --glass-bg: rgba(45, 52, 54, 0.85);
   --glass-border: rgba(255, 255, 255, 0.08);
-  --text-main: #b2bec3; /* Yumuşak ve kolay okunan açık gri metinler */
-  --text-heading: #dfe6e9; /* Göz almayan kırık beyaz başlıklar */
-  --accent: #fdcb6e; /* Hardal/Altın sarısı (Kitap konseptine çok yakışır) */
-  --accent-hover: #ffeaa7; /* Üzerine gelince parlayan açık sarı */
+  --text-main: #b2bec3;
+  --text-heading: #dfe6e9;
+  --accent: #fdcb6e;
+  --accent-hover: #ffeaa7;
   --shadow-color: rgba(0, 0, 0, 0.4);
-  --input-bg: rgba(
-    30,
-    39,
-    46,
-    0.95
-  ); /* Form kutuları için bir tık daha koyu zemin */
+  --input-bg: rgba(30, 39, 46, 0.95);
   --star-on: #fdcb6e;
   --star-off: #636e72;
 }
-/* --- GENEL TASARIM --- */
+
 body {
   font-family: "Poppins", sans-serif;
   background: var(--bg-gradient);
@@ -60,7 +51,6 @@ h3,
   text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 
-/* --- BUZLU CAM EFEKTİ (MENÜ) --- */
 .glass-nav {
   background: var(--glass-bg);
   backdrop-filter: blur(16px);
@@ -105,7 +95,6 @@ h3,
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
 }
 
-/* --- KARTLAR & FORMLAR --- */
 .container {
   max-width: 850px;
   margin: 0 auto;
@@ -131,7 +120,6 @@ form,
   border-left: 5px solid var(--accent);
 }
 
-/* --- GİRDİ ALANLARI --- */
 input,
 textarea,
 select {
@@ -156,7 +144,6 @@ select:focus {
   box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
 }
 
-/* --- BUTONLAR --- */
 button {
   background: var(--accent);
   color: white;
@@ -215,7 +202,6 @@ button:hover {
   cursor: pointer;
 }
 
-/* --- YILDIZLAR (DÜZELTİLDİ) --- */
 .star-rating {
   margin-bottom: 20px;
   display: flex;
@@ -259,7 +245,6 @@ hr {
   margin: 50px 0;
 }
 
-/* --- ARAMA SONUÇLARI AÇILIR LİSTESİ (DÜZELTİLDİ) --- */
 .autocomplete-wrapper {
   position: relative;
   width: 100%;
@@ -270,7 +255,7 @@ hr {
   top: 100%;
   left: 0;
   right: 0;
-  background: var(--input-bg); /* Tamamen okunabilir zemin */
+  background: var(--input-bg);
   border: 1px solid var(--glass-border);
   border-radius: 12px;
   box-shadow: 0 15px 35px var(--shadow-color);
@@ -332,7 +317,6 @@ hr {
   box-shadow: 0 4px 15px var(--shadow-color);
 }
 
-/* GİRİŞ ANİMASYONU */
 @keyframes fadeInUp {
   from {
     opacity: 0;
@@ -349,7 +333,6 @@ form,
   animation: fadeInUp 0.5s ease-out forwards;
 }
 
-/* --- ÖZEL LOGO AYARLARI --- */
 .logo {
   display: flex;
   align-items: center;
@@ -357,7 +340,7 @@ form,
 }
 
 .site-logo-img {
-  height: 60px; /* Boyutu 45px'ten 60px'e çıkardık, daha görkemli oldu */
+  height: 60px;
   width: auto;
   object-fit: contain;
   transition: transform 0.3s ease, filter 0.3s ease;
@@ -368,9 +351,7 @@ form,
   transform: scale(1.05);
 }
 
-/* --- KOYU TEMADA LOGOYU KURTARAN SİHİR --- */
 [data-theme="dark"] .site-logo-img {
-  /* Karanlık mod açıldığında logonun arkasına yumuşak, beyaz bir ışık (glow) hüzmesi ekler */
   filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.5))
     drop-shadow(0 0 25px rgba(255, 255, 255, 0.2));
 }
